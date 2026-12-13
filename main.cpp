@@ -20,7 +20,8 @@ void showMenu() {
     cout << "3. Show total expenses\n";
     cout << "4. Show expenses by category\n";
     cout << "5. Save expenses to file\n";
-    cout << "6. Exit\n";
+    cout << "6. Delete an expense\n";
+    cout << "7. Exit\n";
     cout << "Choose an option: ";
 }
 
@@ -107,6 +108,26 @@ void showCategorySummary(const vector<Expense>& expenses) {
     }
 }
 
+void deleteExpense(vector<Expense>& expenses) {
+    if (expenses.empty()) {
+        cout << "There are no expenses to delete.\n";
+        return;
+    }
+
+    viewExpenses(expenses);
+    cout << "Enter the expense number to delete (1-" << expenses.size() << "): ";
+
+    size_t index;
+    while (!(cin >> index) || index < 1 || index > expenses.size()) {
+        cout << "Please enter a valid expense number: ";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
+
+    expenses.erase(expenses.begin() + static_cast<long>(index - 1));
+    cout << "Expense deleted successfully!\n";
+}
+
 void saveExpenses(const vector<Expense>& expenses) {
     ofstream file("expenses.txt");
 
@@ -135,7 +156,7 @@ int main() {
         showMenu();
 
         while (!(cin >> choice)) {
-            cout << "Please enter a number from 1 to 6: ";
+            cout << "Please enter a number from 1 to 7: ";
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
         }
@@ -157,13 +178,16 @@ int main() {
                 saveExpenses(expenses);
                 break;
             case 6:
+                deleteExpense(expenses);
+                break;
+            case 7:
                 cout << "Thank you for using Personal Expense Tracker. Goodbye!\n";
                 break;
             default:
-                cout << "Invalid option. Please choose from 1 to 6.\n";
+                cout << "Invalid option. Please choose from 1 to 7.\n";
         }
 
-    } while (choice != 6);
+    } while (choice != 7);
 
     return 0;
 }
